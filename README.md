@@ -45,19 +45,36 @@ Independent and instructionally supported responses are distinguished to preserv
 
 ## System Architecture
 
+
 ```mermaid
 flowchart TD
-    A[Player Interface] --> B[Server-Side Request Handling]
-    B --> C[Adaptive Item Selection]
-    C --> D[Question Bank]
-    D --> A
-    A --> E[Response Validation and Scoring]
-    E --> F[Learner Model Updates]
-    F --> G[Persistent Learner Profile]
+    subgraph Client["Client — Roblox Player"]
+        A[Practice Interface]
+        H[Instructional Feedback]
+        I[Mastery and Progress Visualization]
+    end
+
+    subgraph Server["Server — Adaptive Learning System"]
+        B[Request Handling]
+        C[Adaptive Item Selection]
+        D[(Question Bank)]
+        E[Response Validation and Scoring]
+        F[Learner Model Updates]
+        G[Persistent Learner Profile]
+    end
+
+    A -->|Request practice| B
+    B --> C
+    D --> C
     G --> C
-    G --> H[Progress Visualization]
-    H --> A
+    C -->|Selected question| A
+    A -->|Submit response| E
+    E --> H
+    E --> F
+    F --> G
+    G --> I
 ```
+
 
 The system uses a modular client-server architecture. Question selection, response validation, scoring, and learner profile management are handled server-side, while client-side modules support instructional interaction and progress visualization.
 
